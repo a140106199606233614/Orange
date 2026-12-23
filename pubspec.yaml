@@ -78,7 +78,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  test: ^1.24.0
+  test: any
   flutter_lints: ^5.0.0
   ffigen: ^18.1.0
   json_serializable: ^6.7.1
@@ -125,3 +125,8 @@ flutter_intl:
 
 dependency_overrides:
   material_color_utilities: any
+  test: 1.25.15
+  analyzer: 7.3.0
+  matcher: 0.12.17
+  test_api: 0.7.4
+  web_socket_channel: ^3.0.3
