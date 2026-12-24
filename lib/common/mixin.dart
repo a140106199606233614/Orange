@@ -9,7 +9,7 @@ mixin AutoDisposeNotifierMixin<T> on AutoDisposeNotifier<T> {
   }
 
   @override
-  bool updateShouldNotify(previous, next) {
+  bool updateShouldNotify(T previous, T next) {
     // 修复：移除 super.updateShouldNotify 调用，避免超类未实现该方法的报错
     // 使用基础的不等比较作为默认逻辑
     final res = previous != next;
