@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +29,8 @@ jobs:
         run: flutter pub get
 
       - name: Generate code
+        env:
+          DART_VM_OPTIONS: "--old-gen-heap-size=4096"
         run: |
           if [ -d "lib/sdk/flutter_xboard_sdk" ]; then
             cd lib/sdk/flutter_xboard_sdk
