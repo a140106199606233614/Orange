@@ -28,15 +28,15 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Generate code
-        run: |
-          if [ -d "lib/sdk/flutter_xboard_sdk" ]; then
-            cd lib/sdk/flutter_xboard_sdk
-            flutter pub get
-            dart run build_runner build --delete-conflicting-outputs
-            cd ../../..
-          fi
-          dart run build_runner build --delete-conflicting-outputs
+      # - name: Generate code
+      #   run: |
+      #     if [ -d "lib/sdk/flutter_xboard_sdk" ]; then
+      #       cd lib/sdk/flutter_xboard_sdk
+      #       flutter pub get
+      #       dart run build_runner build --delete-conflicting-outputs
+      #       cd ../../..
+      #     fi
+      #     dart run build_runner build --delete-conflicting-outputs
 
       - name: Build debug APK
         run: flutter build apk --debug
