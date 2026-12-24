@@ -10,22 +10,25 @@ mixin AutoDisposeNotifierMixin<T> on AutoDisposeNotifier<T> {
 
   @override
   bool updateShouldNotify(previous, next) {
-    final res = super.updateShouldNotify(previous, next);
+    // 修复：移除 super.updateShouldNotify 调用，避免超类未实现该方法的报错
+    // 使用基础的不等比较作为默认逻辑
+    final res = previous != next;
     if (res) {
       onUpdate(next);
     }
     return res;
   }
 
-  onUpdate(T value) {}
+  void onUpdate(T value) {}
 }
 
 mixin PageMixin<T extends StatefulWidget> on State<T> {
+  @override
   void onPageShow() {
     initPageState();
   }
 
-  initPageState() {
+  void initPageState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final commonScaffoldState = context.commonScaffoldState;
       commonScaffoldState?.actions = actions;
@@ -42,6 +45,7 @@ mixin PageMixin<T extends StatefulWidget> on State<T> {
     });
   }
 
+  @override
   void onPageHidden() {}
 
   List<Widget> get actions => [];
