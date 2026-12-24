@@ -90,6 +90,7 @@ class OutboundModeV2 extends StatelessWidget {
       Mode.rule => context.colorScheme.onSecondaryContainer,
       Mode.global => context.colorScheme.onPrimaryContainer,
       Mode.direct => context.colorScheme.onTertiaryContainer,
+      _ => context.colorScheme.onSecondaryContainer,
     };
   }
 
