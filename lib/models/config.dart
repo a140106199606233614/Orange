@@ -117,6 +117,7 @@ extension AccessControlExt on AccessControl {
   List<String> get currentList => switch (mode) {
         AccessControlMode.acceptSelected => acceptList,
         AccessControlMode.rejectSelected => rejectList,
+        _ => rejectList,
       };
 }
 
