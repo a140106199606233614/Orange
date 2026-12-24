@@ -191,6 +191,7 @@ extension PackageListSelectorStateExt on PackageListSelectorState {
               utils.getPinyin(b.label),
             ),
           AccessSortType.time => b.lastUpdateTime.compareTo(a.lastUpdateTime),
+          _ => 0,
         };
       },
     ).sorted(
