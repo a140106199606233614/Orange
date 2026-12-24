@@ -26,13 +26,13 @@ android {
 
     sourceSets {
         getByName("main") {
-            jniLibs.directories.add(project.file("src/main/jniLibs"))
+            jniLibs.directories.add("src/main/jniLibs")
         }
     }
 
     externalNativeBuild {
         cmake {
-            path("src/main/cpp/CMakeLists.txt")
+            path("srcCMakeLists.txt")
             version = "3.22.1"
         }
     }
