@@ -794,6 +794,7 @@ class AppController {
           testUrl: url,
         ),
       ProxiesSortType.name => _sortOfName(proxies),
+      _ => proxies,
     };
   }
 
