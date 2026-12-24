@@ -81,6 +81,7 @@ NavigationItemsState currentNavigationsState(Ref ref) {
   final navigationItemMode = switch (viewWidth <= maxMobileWidth) {
     true => NavigationItemMode.mobile,
     false => NavigationItemMode.desktop,
+    _ => NavigationItemMode.desktop,
   };
   return NavigationItemsState(
     value: navigationItemsState.value
